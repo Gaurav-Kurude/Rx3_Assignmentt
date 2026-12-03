@@ -7,12 +7,13 @@ import {
   updateStudentAsync,
 } from "../features/students/studentsSlice";
 
+import "./StudentForm.css";
+
 const StudentForm = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Get student data passed from StudentDetail
   const studentToEdit = location.state?.student;
 
   const { addStatus, addError, updateStatus, updateError } = useSelector(
@@ -32,7 +33,6 @@ const StudentForm = () => {
 
   const isSubmitting = addStatus === "loading" || updateStatus === "loading";
 
-  // Pre-fill form when editing
   useEffect(() => {
     if (studentToEdit) {
       setName(studentToEdit.name);
@@ -66,7 +66,6 @@ const StudentForm = () => {
       marks: Number(marks),
     };
 
-    // Validation
     if (!newStudent.name || !age || !newStudent.grade || !newStudent.gender) {
       setFormError("Please fill in all required fields.");
       return;
@@ -96,12 +95,9 @@ const StudentForm = () => {
           }),
         ).unwrap();
 
-        // Navigate back to updated student details
         navigate(`/students/${studentToEdit._id}`);
       } else {
         await dispatch(addStudentAsync(newStudent)).unwrap();
-
-        // Navigate back to student list
         navigate("/");
       }
     } catch (error) {
@@ -110,11 +106,11 @@ const StudentForm = () => {
   };
 
   return (
-    <div>
+    <div className="student-form-container">
       <h2>{isEditing ? "Update Student" : "Add Student"}</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="student-form" onSubmit={handleSubmit}>
+        <div className="form-group">
           <label>Name:</label>
           <input
             type="text"
@@ -124,7 +120,7 @@ const StudentForm = () => {
           />
         </div>
 
-        <div>
+        <div className="form-group">
           <label>Age:</label>
           <input
             type="number"
@@ -135,7 +131,7 @@ const StudentForm = () => {
           />
         </div>
 
-        <div>
+        <div className="form-group">
           <label>Grade:</label>
           <input
             type="text"
@@ -145,26 +141,28 @@ const StudentForm = () => {
           />
         </div>
 
-        <div>
+        <div className="form-group">
           <label>Gender:</label>
 
-          {["Male", "Female", "Other"].map((value) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="gender"
-                value={value}
-                checked={gender === value}
-                onChange={(event) => setGender(event.target.value)}
-              />
-              {value}
-            </label>
-          ))}
+          <div className="gender-options">
+            {["Male", "Female", "Other"].map((value) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="gender"
+                  value={value}
+                  checked={gender === value}
+                  onChange={(event) => setGender(event.target.value)}
+                />
+                {value}
+              </label>
+            ))}
+          </div>
         </div>
 
         {isEditing && (
           <>
-            <div>
+            <div className="form-group">
               <label>Attendance:</label>
               <input
                 type="number"
@@ -175,7 +173,7 @@ const StudentForm = () => {
               />
             </div>
 
-            <div>
+            <div className="form-group">
               <label>Marks:</label>
               <input
                 type="number"
@@ -188,30 +186,33 @@ const StudentForm = () => {
           </>
         )}
 
-        {formError && <p style={{ color: "red" }}>{formError}</p>}
+        {formError && <p className="form-error">{formError}</p>}
 
         {(addError || updateError) && (
-          <p style={{ color: "red" }}>{addError || updateError}</p>
+          <p className="form-error">{addError || updateError}</p>
         )}
 
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting
-            ? "Please wait..."
-            : isEditing
-              ? "Update Student"
-              : "Add Student"}
-        </button>
+        <div className="form-buttons">
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting
+              ? "Please wait..."
+              : isEditing
+                ? "Update Student"
+                : "Add Student"}
+          </button>
 
-        <button
-          type="button"
-          onClick={() =>
-            isEditing
-              ? navigate(`/students/${studentToEdit._id}`)
-              : navigate("/")
-          }
-        >
-          Cancel
-        </button>
+          <button
+            type="button"
+            className="cancel-btn"
+            onClick={() =>
+              isEditing
+                ? navigate(`/students/${studentToEdit._id}`)
+                : navigate("/")
+            }
+          >
+            Cancel
+          </button>
+        </div>
       </form>
     </div>
   );

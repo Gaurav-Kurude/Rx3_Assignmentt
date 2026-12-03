@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { deleteTeacherAsync } from "../features/teachers/teachersSlice";
+import "./TeacherList.css";
 
 const TeacherList = () => {
   const dispatch = useDispatch();
@@ -24,32 +25,57 @@ const TeacherList = () => {
   };
 
   if (teachers.length === 0) {
-    return <p>No teachers found.</p>;
+    return (
+      <div className="teacher-empty">
+        <p>No teachers found.</p>
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="teacher-list-container">
       <h2>Teacher List</h2>
 
-      {teachers.map((teacher) => (
-        <div key={teacher._id}>
-          <h3>{teacher.name}</h3>
-          <p>Email: {teacher.email}</p>
-          <p>Subject: {teacher.subject}</p>
-          <p>Experience: {teacher.experience} years</p>
+      <div className="teacher-grid">
+        {teachers.map((teacher) => (
+          <div className="teacher-card" key={teacher._id}>
+            <div className="teacher-card-header">
+              <div className="teacher-avatar">
+                {teacher.name.charAt(0).toUpperCase()}
+              </div>
 
-          <button
-            onClick={() => handleDelete(teacher._id)}
-            disabled={deleteStatus === "loading"}
-          >
-            Delete Teacher
-          </button>
+              <div>
+                <h3>{teacher.name}</h3>
+                <span className="teacher-subject">{teacher.subject}</span>
+              </div>
+            </div>
 
-          <hr />
-        </div>
-      ))}
+            <div className="teacher-details">
+              <p>
+                <strong>Email:</strong> {teacher.email}
+              </p>
 
-      {deleteError && <p style={{ color: "red" }}>{deleteError}</p>}
+              <p>
+                <strong>Subject:</strong> {teacher.subject}
+              </p>
+
+              <p>
+                <strong>Experience:</strong> {teacher.experience} years
+              </p>
+            </div>
+
+            <button
+              className="teacher-delete-btn"
+              onClick={() => handleDelete(teacher._id)}
+              disabled={deleteStatus === "loading"}
+            >
+              {deleteStatus === "loading" ? "Deleting..." : "Delete Teacher"}
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {deleteError && <p className="teacher-list-error">{deleteError}</p>}
     </div>
   );
 };

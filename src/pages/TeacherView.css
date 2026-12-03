@@ -1,0 +1,62 @@
+
+.teacher-page {
+  min-height: calc(100vh - 65px);
+  padding: 30px 40px;
+  background-color: #f1f5f9;
+}
+
+.teacher-header {
+  margin-bottom: 30px;
+}
+
+.teacher-header h1 {
+  color: #1e293b;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.teacher-header p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.teacher-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.teacher-form-section,
+.teacher-list-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.teacher-message {
+  text-align: center;
+  margin-top: 50px;
+  color: #64748b;
+}
+
+.teacher-error {
+  text-align: center;
+  margin-top: 50px;
+  color: #dc2626;
+}
+
+@media (max-width: 650px) {
+  .teacher-page {
+    padding: 20px 15px;
+  }
+
+  .teacher-header h1 {
+    font-size: 24px;
+  }
+
+  .teacher-form-section,
+  .teacher-list-section {
+    padding: 15px;
+  }
+}

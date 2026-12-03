@@ -1,0 +1,128 @@
+
+.class-page {
+  min-height: calc(100vh - 65px);
+  padding: 30px 40px;
+  background-color: #f1f5f9;
+}
+
+.class-header {
+  margin-bottom: 30px;
+}
+
+.class-header h1 {
+  color: #1e293b;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.class-header p {
+  color: #64748b;
+}
+
+.class-controls {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  background-color: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.class-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.class-control-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.class-control-group select {
+  min-width: 190px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: white;
+  color: #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+.class-control-group select:focus {
+  border-color: #2563eb;
+}
+
+.class-student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.class-student-card {
+  background-color: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: 0.3s ease;
+}
+
+.class-student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.class-student-card h3 {
+  color: #1e293b;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.class-student-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.class-student-card strong {
+  color: #334155;
+}
+
+.class-empty,
+.class-message {
+  text-align: center;
+  margin-top: 35px;
+  color: #64748b;
+}
+
+.class-error {
+  text-align: center;
+  color: #dc2626;
+  margin-top: 35px;
+}
+
+@media (max-width: 650px) {
+  .class-page {
+    padding: 20px 15px;
+  }
+
+  .class-header h1 {
+    font-size: 24px;
+  }
+
+  .class-controls {
+    flex-direction: column;
+  }
+
+  .class-control-group select {
+    width: 100%;
+  }
+
+  .class-student-grid {
+    grid-template-columns: 1fr;
+  }
+}

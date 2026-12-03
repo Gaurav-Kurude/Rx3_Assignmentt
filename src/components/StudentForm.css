@@ -1,0 +1,109 @@
+
+.student-form-container h2 {
+  color: #1e293b;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.student-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group > label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.gender-options {
+  display: flex;
+  gap: 20px;
+}
+
+.gender-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.gender-options input {
+  accent-color: #2563eb;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-buttons button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-buttons button:hover {
+  background-color: #1d4ed8;
+}
+
+.form-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-buttons .cancel-btn {
+  background-color: #64748b;
+}
+
+.form-buttons .cancel-btn:hover {
+  background-color: #475569;
+}
+
+@media (max-width: 600px) {
+  .student-form {
+    max-width: 100%;
+  }
+
+  .form-buttons {
+    flex-wrap: wrap;
+  }
+}

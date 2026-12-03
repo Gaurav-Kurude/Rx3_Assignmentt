@@ -9,6 +9,8 @@ import {
   setTopStudent,
 } from "../features/school/schoolSlice";
 
+import "./SchoolView.css";
+
 const SchoolView = () => {
   const dispatch = useDispatch();
 
@@ -23,7 +25,6 @@ const SchoolView = () => {
   const { totalStudents, averageAttendance, averageMarks, topStudent } =
     useSelector((state) => state.school);
 
-  // Fetch students and teachers
   useEffect(() => {
     if (studentStatus === "idle") {
       dispatch(fetchStudents());
@@ -34,7 +35,6 @@ const SchoolView = () => {
     }
   }, [dispatch, studentStatus, teacherStatus]);
 
-  // Calculate school statistics
   useEffect(() => {
     if (studentStatus !== "success") return;
 
@@ -75,48 +75,81 @@ const SchoolView = () => {
   }, [students, studentStatus, dispatch]);
 
   if (studentStatus === "loading" || teacherStatus === "loading") {
-    return <h2>Loading School Information...</h2>;
+    return <h2 className="school-message">Loading School Information...</h2>;
   }
 
   if (studentStatus === "error" || teacherStatus === "error") {
-    return <h2>Unable to load school information.</h2>;
+    return <h2 className="school-error">Unable to load school information.</h2>;
   }
 
   return (
-    <div>
-      <h1>School View</h1>
+    <div className="school-page">
+      <div className="school-header">
+        <h1>School Dashboard</h1>
+        <p>Overview of school performance and management.</p>
+      </div>
 
-      <h2>Student Statistics</h2>
+      <section className="school-section">
+        <h2>Student Statistics</h2>
 
-      <p>Total Students: {totalStudents}</p>
+        <div className="stats-grid">
+          <div className="stats-card">
+            <h3>Total Students</h3>
+            <p>{totalStudents}</p>
+          </div>
 
-      <p>Average Attendance: {averageAttendance.toFixed(2)}%</p>
+          <div className="stats-card">
+            <h3>Average Attendance</h3>
+            <p>{averageAttendance.toFixed(2)}%</p>
+          </div>
 
-      <p>Average Marks: {averageMarks.toFixed(2)}</p>
+          <div className="stats-card">
+            <h3>Average Marks</h3>
+            <p>{averageMarks.toFixed(2)}</p>
+          </div>
 
-      <p>Top Performing Student: {topStudent ? topStudent.name : "-"}</p>
+          <div className="stats-card top-student-card">
+            <h3>Top Performing Student</h3>
+            <p>{topStudent ? topStudent.name : "-"}</p>
+            {topStudent && <span>{topStudent.marks}/100 Marks</span>}
+          </div>
+        </div>
+      </section>
 
-      <hr />
+      <section className="school-section">
+        <h2>Teacher Statistics</h2>
 
-      <h2>Teacher Statistics</h2>
+        <div className="stats-grid">
+          <div className="stats-card teacher-total-card">
+            <h3>Total Teachers</h3>
+            <p>{teachers.length}</p>
+          </div>
+        </div>
+      </section>
 
-      <p>Total Teachers: {teachers.length}</p>
+      <section className="school-section">
+        <h2>Teacher Information</h2>
 
-      <h2>Teacher Information</h2>
+        {teachers.length === 0 ? (
+          <p className="school-empty">No teachers available.</p>
+        ) : (
+          <div className="teacher-grid">
+            {teachers.map((teacher) => (
+              <div className="teacher-card" key={teacher._id}>
+                <h3>{teacher.name}</h3>
 
-      {teachers.length === 0 ? (
-        <p>No teachers available.</p>
-      ) : (
-        <ul>
-          {teachers.map((teacher) => (
-            <li key={teacher._id}>
-              <p>Name: {teacher.name}</p>
-              <p>Subject: {teacher.subject}</p>
-              <p>Experience: {teacher.experience} years</p>
-            </li>
-          ))}
-        </ul>
-      )}
+                <p>
+                  <strong>Subject:</strong> {teacher.subject}
+                </p>
+
+                <p>
+                  <strong>Experience:</strong> {teacher.experience} years
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

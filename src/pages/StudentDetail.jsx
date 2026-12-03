@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { deleteStudentAsync } from "../features/students/studentsSlice";
 
+import "./StudentDetail.css";
+
 const StudentDetail = () => {
   const { id } = useParams();
 
@@ -26,7 +28,6 @@ const StudentDetail = () => {
       await dispatch(deleteStudentAsync(id)).unwrap();
 
       alert("Student deleted successfully!");
-
       navigate("/");
     } catch (error) {
       alert(error || "Unable to delete student.");
@@ -34,37 +35,78 @@ const StudentDetail = () => {
   };
 
   if (!student) {
-    return <h2>Student not found!</h2>;
+    return (
+      <div className="student-not-found">
+        <h2>Student not found!</h2>
+        <Link to="/">Back to Students</Link>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <h2>Student Details</h2>
+    <div className="student-detail-page">
+      <div className="detail-card">
+        <div className="detail-header">
+          <h2>Student Details</h2>
+          <span className="detail-grade">{student.grade}</span>
+        </div>
 
-      <p>Name: {student.name}</p>
-      <p>Age: {student.age}</p>
-      <p>Gender: {student.gender}</p>
-      <p>Grade: {student.grade}</p>
-      <p>Marks: {student.marks}</p>
-      <p>Attendance: {student.attendance}%</p>
+        <div className="detail-info">
+          <div className="detail-item">
+            <span>Name</span>
+            <strong>{student.name}</strong>
+          </div>
 
-      <Link to={`/students/${student._id}/edit`} state={{ student }}>
-        Edit Details
-      </Link>
+          <div className="detail-item">
+            <span>Age</span>
+            <strong>{student.age} Years</strong>
+          </div>
 
-      <br />
-      <br />
+          <div className="detail-item">
+            <span>Gender</span>
+            <strong>{student.gender}</strong>
+          </div>
 
-      <button onClick={handleDelete} disabled={deleteStatus === "loading"}>
-        {deleteStatus === "loading" ? "Deleting..." : "Delete Student"}
-      </button>
+          <div className="detail-item">
+            <span>Grade</span>
+            <strong>{student.grade}</strong>
+          </div>
 
-      {deleteError && <p style={{ color: "red" }}>{deleteError}</p>}
+          <div className="detail-item">
+            <span>Marks</span>
+            <strong>{student.marks}/100</strong>
+          </div>
 
-      <br />
-      <br />
+          <div className="detail-item">
+            <span>Attendance</span>
+            <strong>{student.attendance}%</strong>
+          </div>
+        </div>
 
-      <Link to="/">Back to Students</Link>
+        <div className="detail-actions">
+          <Link
+            className="edit-student-btn"
+            to={`/students/${student._id}/edit`}
+            state={{ student }}
+          >
+            Edit Details
+          </Link>
+
+          <button
+            className="delete-student-btn"
+            onClick={handleDelete}
+            disabled={deleteStatus === "loading"}
+          >
+            {deleteStatus === "loading" ? "Deleting..." : "Delete Student"}
+          </button>
+        </div>
+
+        {deleteError && <p className="detail-error">{deleteError}</p>}
+
+        <Link className="back-students-link" to="/">
+          ← Back to Students
+        </Link>
+      </div>
     </div>
   );
 };

@@ -1,0 +1,147 @@
+
+.student-detail-page {
+  min-height: calc(100vh - 65px);
+  background-color: #f1f5f9;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.detail-card {
+  background-color: white;
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 12px;
+}
+
+.detail-header h2 {
+  color: #1e293b;
+  font-size: 25px;
+  margin: 0;
+}
+
+.detail-grade {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.detail-item {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-item span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.detail-item strong {
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.edit-student-btn,
+.delete-student-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.edit-student-btn {
+  background-color: #2563eb;
+  color: white;
+}
+
+.edit-student-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.delete-student-btn {
+  background-color: #dc2626;
+  color: white;
+}
+
+.delete-student-btn:hover {
+  background-color: #b91c1c;
+}
+
+.delete-student-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.detail-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.back-students-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-students-link:hover {
+  text-decoration: underline;
+}
+
+.student-not-found {
+  text-align: center;
+  margin-top: 60px;
+}
+
+@media (max-width: 600px) {
+  .student-detail-page {
+    padding: 25px 15px;
+  }
+
+  .detail-card {
+    padding: 20px;
+  }
+
+  .detail-info {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+}

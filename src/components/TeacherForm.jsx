@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addTeacherAsync } from "../features/teachers/teachersSlice";
+import "./TeacherForm.css";
 
 const TeacherForm = () => {
   const dispatch = useDispatch();
@@ -52,12 +53,12 @@ const TeacherForm = () => {
   };
 
   return (
-    <div>
+    <div className="teacher-form-container">
       <h2>Add Teacher</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Name: </label>
+      <form className="teacher-form" onSubmit={handleSubmit}>
+        <div className="teacher-form-group">
+          <label>Name</label>
           <input
             type="text"
             value={name}
@@ -66,10 +67,8 @@ const TeacherForm = () => {
           />
         </div>
 
-        <br />
-
-        <div>
-          <label>Email: </label>
+        <div className="teacher-form-group">
+          <label>Email</label>
           <input
             type="email"
             value={email}
@@ -78,10 +77,8 @@ const TeacherForm = () => {
           />
         </div>
 
-        <br />
-
-        <div>
-          <label>Subject: </label>
+        <div className="teacher-form-group">
+          <label>Subject</label>
           <input
             type="text"
             value={subject}
@@ -90,10 +87,8 @@ const TeacherForm = () => {
           />
         </div>
 
-        <br />
-
-        <div>
-          <label>Experience: </label>
+        <div className="teacher-form-group">
+          <label>Experience (years)</label>
           <input
             type="number"
             min="0"
@@ -103,13 +98,15 @@ const TeacherForm = () => {
           />
         </div>
 
-        <br />
-
-        <button type="submit" disabled={addStatus === "loading"}>
+        <button
+          className="teacher-submit-btn"
+          type="submit"
+          disabled={addStatus === "loading"}
+        >
           {addStatus === "loading" ? "Adding..." : "Add Teacher"}
         </button>
 
-        {addError && <p style={{ color: "red" }}>{addError}</p>}
+        {addError && <p className="teacher-form-error">{addError}</p>}
       </form>
     </div>
   );

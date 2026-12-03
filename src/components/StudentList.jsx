@@ -1,25 +1,47 @@
 import { Link } from "react-router-dom";
+import "./StudentList.css";
 
 const StudentList = ({ students }) => {
   return (
-    <div>
+    <div className="student-list-container">
       <h2>Student List</h2>
 
-      {students.map((student) => (
-        <div key={student._id}>
-          <h3>{student.name}</h3>
+      {students.length === 0 ? (
+        <p className="no-students">No students found.</p>
+      ) : (
+        <div className="student-grid">
+          {students.map((student) => (
+            <div className="student-card" key={student._id}>
+              <div className="student-card-header">
+                <h3>{student.name}</h3>
+                <span className="student-grade">{student.gender}</span>
+              </div>
 
-          <p>Age: {student.age}</p>
-          <p>Gender: {student.gender}</p>
-          <p>Grade: {student.grade}</p>
-          <p>Marks: {student.marks}</p>
-          <p>Attendance: {student.attendance}%</p>
+              <div className="student-info">
+                <p>
+                  <strong>Age:</strong> {student.age}
+                </p>
+                <p>
+                  <strong>Gender:</strong> {student.gender}
+                </p>
+                <p>
+                  <strong>Marks:</strong> {student.marks}
+                </p>
+                <p>
+                  <strong>Attendance:</strong> {student.attendance}%
+                </p>
+              </div>
 
-          <Link to={`/students/${student._id}`}>View Details</Link>
-
-          <hr />
+              <Link
+                className="view-details-btn"
+                to={`/students/${student._id}`}
+              >
+                View Details
+              </Link>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
     </div>
   );
 };

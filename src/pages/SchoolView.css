@@ -1,0 +1,141 @@
+
+.school-page {
+  min-height: calc(100vh - 65px);
+  padding: 30px 40px;
+  background-color: #f1f5f9;
+}
+
+.school-header {
+  margin-bottom: 35px;
+}
+
+.school-header h1 {
+  color: #1e293b;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.school-header p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.school-section {
+  margin-bottom: 35px;
+}
+
+.school-section h2 {
+  color: #1e293b;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.stats-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #2563eb;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+}
+
+.stats-card h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.stats-card p {
+  color: #1e293b;
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stats-card span {
+  display: inline-block;
+  margin-top: 8px;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.top-student-card {
+  border-left-color: #16a34a;
+}
+
+.teacher-total-card {
+  border-left-color: #9333ea;
+}
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.teacher-card {
+  background-color: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: 0.3s ease;
+}
+
+.teacher-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.teacher-card h3 {
+  color: #1e293b;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.teacher-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.teacher-card strong {
+  color: #334155;
+}
+
+.school-empty,
+.school-message {
+  color: #64748b;
+  margin-top: 20px;
+}
+
+.school-error {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 40px;
+}
+
+@media (max-width: 650px) {
+  .school-page {
+    padding: 20px 15px;
+  }
+
+  .school-header h1 {
+    font-size: 24px;
+  }
+
+  .stats-grid,
+  .teacher-grid {
+    grid-template-columns: 1fr;
+  }
+}
