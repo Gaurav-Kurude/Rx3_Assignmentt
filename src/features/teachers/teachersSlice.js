@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_URL = "http://localhost:3000/teachers";
+const API_URL = "https://rx3-assignment.vercel.app/teachers";
 
 // Fetch all teachers
 export const fetchTeachers = createAsyncThunk(
