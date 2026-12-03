@@ -1,8 +1,10 @@
-
 .teacher-page {
   min-height: calc(100vh - 65px);
+  width: 100%;
   padding: 30px 40px;
   background-color: #f1f5f9;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .teacher-header {
@@ -12,24 +14,32 @@
 .teacher-header h1 {
   color: #1e293b;
   font-size: 30px;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .teacher-header p {
   color: #64748b;
   font-size: 16px;
+  margin: 0;
 }
 
 .teacher-content {
   display: flex;
   flex-direction: column;
   gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-width: 0;
 }
 
 .teacher-form-section,
 .teacher-list-section {
-  background-color: white;
-  padding: 25px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  padding: 30px;
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
@@ -46,17 +56,42 @@
   color: #dc2626;
 }
 
+/* Tablet */
+@media (max-width: 900px) {
+  .teacher-page {
+    padding: 25px;
+  }
+
+  .teacher-form-section,
+  .teacher-list-section {
+    padding: 22px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 650px) {
   .teacher-page {
     padding: 20px 15px;
+  }
+
+  .teacher-header {
+    margin-bottom: 22px;
   }
 
   .teacher-header h1 {
     font-size: 24px;
   }
 
+  .teacher-header p {
+    font-size: 14px;
+  }
+
+  .teacher-content {
+    gap: 20px;
+  }
+
   .teacher-form-section,
   .teacher-list-section {
-    padding: 15px;
+    padding: 16px;
   }
 }
